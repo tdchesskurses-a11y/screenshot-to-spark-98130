@@ -10,33 +10,101 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KorridoreRouteImport } from './routes/korridore'
+import { Route as ProfilErstellenRouteImport } from './routes/profil-erstellen'
+import { Route as SpeditionenRouteImport } from './routes/speditionen'
+import { Route as TrustStandardRouteImport } from './routes/trust-standard'
+import { Route as SpeditionenIdRouteImport } from './routes/speditionen.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KorridoreRoute = KorridoreRouteImport.update({
+  id: '/korridore',
+  path: '/korridore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilErstellenRoute = ProfilErstellenRouteImport.update({
+  id: '/profil-erstellen',
+  path: '/profil-erstellen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpeditionenRoute = SpeditionenRouteImport.update({
+  id: '/speditionen',
+  path: '/speditionen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrustStandardRoute = TrustStandardRouteImport.update({
+  id: '/trust-standard',
+  path: '/trust-standard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpeditionenIdRoute = SpeditionenIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => SpeditionenRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/korridore': typeof KorridoreRoute
+  '/profil-erstellen': typeof ProfilErstellenRoute
+  '/speditionen': typeof SpeditionenRouteWithChildren
+  '/trust-standard': typeof TrustStandardRoute
+  '/speditionen/$id': typeof SpeditionenIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/korridore': typeof KorridoreRoute
+  '/profil-erstellen': typeof ProfilErstellenRoute
+  '/speditionen': typeof SpeditionenRouteWithChildren
+  '/trust-standard': typeof TrustStandardRoute
+  '/speditionen/$id': typeof SpeditionenIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/korridore': typeof KorridoreRoute
+  '/profil-erstellen': typeof ProfilErstellenRoute
+  '/speditionen': typeof SpeditionenRouteWithChildren
+  '/trust-standard': typeof TrustStandardRoute
+  '/speditionen/$id': typeof SpeditionenIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/korridore'
+    | '/profil-erstellen'
+    | '/speditionen'
+    | '/trust-standard'
+    | '/speditionen/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/korridore'
+    | '/profil-erstellen'
+    | '/speditionen'
+    | '/trust-standard'
+    | '/speditionen/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/korridore'
+    | '/profil-erstellen'
+    | '/speditionen'
+    | '/trust-standard'
+    | '/speditionen/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KorridoreRoute: typeof KorridoreRoute
+  ProfilErstellenRoute: typeof ProfilErstellenRoute
+  SpeditionenRoute: typeof SpeditionenRouteWithChildren
+  TrustStandardRoute: typeof TrustStandardRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +116,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/korridore': {
+      id: '/korridore'
+      path: '/korridore'
+      fullPath: '/korridore'
+      preLoaderRoute: typeof KorridoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil-erstellen': {
+      id: '/profil-erstellen'
+      path: '/profil-erstellen'
+      fullPath: '/profil-erstellen'
+      preLoaderRoute: typeof ProfilErstellenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/speditionen': {
+      id: '/speditionen'
+      path: '/speditionen'
+      fullPath: '/speditionen'
+      preLoaderRoute: typeof SpeditionenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trust-standard': {
+      id: '/trust-standard'
+      path: '/trust-standard'
+      fullPath: '/trust-standard'
+      preLoaderRoute: typeof TrustStandardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/speditionen/$id': {
+      id: '/speditionen/$id'
+      path: '/$id'
+      fullPath: '/speditionen/$id'
+      preLoaderRoute: typeof SpeditionenIdRouteImport
+      parentRoute: typeof SpeditionenRoute
+    }
   }
 }
 
+interface SpeditionenRouteChildren {
+  SpeditionenIdRoute: typeof SpeditionenIdRoute
+}
+
+const SpeditionenRouteChildren: SpeditionenRouteChildren = {
+  SpeditionenIdRoute: SpeditionenIdRoute,
+}
+
+const SpeditionenRouteWithChildren = SpeditionenRoute._addFileChildren(
+  SpeditionenRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KorridoreRoute: KorridoreRoute,
+  ProfilErstellenRoute: ProfilErstellenRoute,
+  SpeditionenRoute: SpeditionenRouteWithChildren,
+  TrustStandardRoute: TrustStandardRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

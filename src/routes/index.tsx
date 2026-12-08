@@ -1,23 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { ShieldCheck, BadgeCheck, FileCheck2, Globe2, ArrowRight, Building2, ArrowUpRight, LockKeyhole } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { CorridorMap } from '@/components/corridor-map';
+import { RouteWizard } from '@/components/route-wizard';
+import { ForwarderCard } from '@/components/forwarder-card';
+import { useSilk, useText } from '@/components/silk-context';
+import { matchForwarders } from '@/data/forwarders';
+import { silkHead } from '@/lib/silk-meta';
+export const Route = createFileRoute('/')({ head:()=>silkHead('Speditionen für die Neue Seidenstraße','Finden Sie passende Transportpartner zwischen Europa, Zentralasien und China. Starten Sie ohne Registrierung mit Ihrer Route.'),component:Index });
+function Index(){const t=useText();const {criteria,searchStep,user,openAuth}=useSilk();const navigate=useNavigate();const matches=matchForwarders(criteria);return <><section className="page-intro"><div><div className="eyebrow"><Globe2/>{t('EUROPA. ZENTRALASIEN. CHINA.','EUROPE. CENTRAL ASIA. CHINA.','欧洲。中亚。中国。')}</div><h1>{t('Speditionen für die','Freight partners for the','新丝绸之路的')}<br/><span>{t('Neue Seidenstraße.','New Silk Road.','货运合作伙伴。')}</span></h1><p>{t('Verbinden Sie Ihre Route mit geprüften Logistikpartnern.','Connect your route with verified logistics partners.','连接您的路线与经核验的物流合作伙伴。')}<br/>{t('Deutsche Verifizierung. Lokale Expertise. Grenzenloses Vertrauen.','German verification. Local expertise. Trust beyond borders.','德国核验标准，本地专业知识，信任无国界。')}</p></div><div className="intro-stats"><div className="intro-stat"><strong>4</strong><small>{t('Speditionsprofile','Forwarder profiles','货运商档案')} <span className="demo-tag">Demo</span></small></div><div className="intro-stat"><strong>6</strong><small>{t('Korridor-Länder','Corridor countries','走廊国家')}</small></div><div className="intro-stat"><strong>3</strong><small>{t('Verifizierungsstufen','Verification levels','核验等级')}</small></div></div></section><section className="route-workspace" aria-label="Routensuche"><RouteWizard onResult={()=>void navigate({to:'/speditionen'})}/><CorridorMap/></section><div className="trust-strip"><span className="trust-strip-item"><ShieldCheck/><strong>German Trust Leverage</strong></span><span className="trust-strip-item"><BadgeCheck/>{t('Identität & Lizenzen geprüft','Identity & licenses checked','身份与执照核验')}</span><span className="trust-strip-item"><FileCheck2/>{t('Versicherung transparent','Transparent insurance','透明保险保障')}</span><span className="trust-strip-item"><Globe2/>{t('Echte Transportreferenzen','Real transport references','真实运输凭证')}</span></div><section><div className="list-heading"><div><h2>{searchStep===3?t('Passende Partner für Ihre Route','Matching partners for your route','您的路线合作伙伴'):t('Vertrauen, das sich messen lässt.','Trust you can measure.','可衡量的信任。')}</h2><p>{t('Ausgewählte Partner entlang des Mittleren Korridors','Selected partners along the Middle Corridor','中间走廊精选合作伙伴')} <span className="demo-tag">{t('Beispielprofile','Demo profiles','示例档案')}</span></p></div><Button asChild variant="link" className="text-link px-0"><Link to="/speditionen">{t('Alle Speditionen','All forwarders','全部货运商')}<ArrowRight/></Link></Button></div><div className="forwarder-grid">{matches.slice(0,3).map(f=><ForwarderCard key={f.id} forwarder={f}/>)}</div></section>{searchStep===3&&!user?<div className="join-band"><div className="join-band-left"><LockKeyhole/><div><h3>{matches.length} {t('passende Speditionen für Ihre Route gefunden','matching forwarders found for your route','家匹配的货运商')}</h3><p>{t('Kostenlosen Account erstellen, Profile freischalten und Angebote anfragen.','Create a free account, unlock profiles and request quotes.','创建免费账户，解锁档案并询价。')}</p></div></div><Button onClick={()=>openAuth()}>{t('Account erstellen','Create account','创建账户')}<ArrowRight/></Button></div>:<div className="join-band"><div className="join-band-left"><Building2/><div><h3>{t('Ihre Spedition. International sichtbar.','Your company. Internationally visible.','您的货运公司，国际舞台。')}</h3><p>{t('Erstellen Sie Ihr Trust-Profil und werden Sie Teil des SilkTrust-Netzwerks.','Create your trust profile and join the SilkTrust network.','创建信任档案并加入 SilkTrust 网络。')}</p></div></div><Button variant="outline" asChild><Link to="/profil-erstellen">{t('Als Spedition listen','List your company','货运公司入驻')}<ArrowUpRight/></Link></Button></div>}</>}
